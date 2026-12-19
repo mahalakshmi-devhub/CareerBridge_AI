@@ -31,14 +31,15 @@ elif menu == "AI Interview Simulator":
     if "q" not in st.session_state:
         st.session_state.q = 0
     q = st.session_state.q
+    if "feedback" in st.session_state: st.success(st.session_state.feedback)
     if q < len(questions):
         st.write(f"**Question {q+1}:** {questions[q]}")
         ans = st.text_area("Type your answer")
         if st.button("Submit Answer"):
             if len(ans.split()) < 10:
-                st.warning("Answer chala short undi. Konchem detail ga cheppandi.")
+                st.session_state.feedback =("Answer chala short undi. Konchem detail ga cheppandi.")
             else:
-                st.success("Good answer! Clear ga explain chesaru.")
+                st.session_state.feedback =("Good answer! Clear ga explain chesaru.")
             st.session_state.q += 1
             st.rerun()
     else:
