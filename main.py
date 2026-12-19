@@ -5,7 +5,7 @@ from PyPDF2 import PdfReader
 st.title("🚀 CareerBridge AI")
 st.write("AI-Powered Career Assistance Platform")
 
-menu = st.radio("Choose Feature", ["Resume Analyzer", "AI Interview Simulator", "AccessAI Assistant"], horizontal=True)
+menu = st.radio("Choose Feature", ["Resume Analyzer", "AI Interview Simulator", "VoiceAI Assistant"], horizontal=True)
 
 if menu == "Resume Analyzer":
     st.header("📄 Resume Analyzer")
@@ -78,8 +78,8 @@ elif menu == "AI Interview Simulator":
         if st.session_state.feedback:
             st.success(st.session_state.feedback)
 
-elif menu == "AccessAI Assistant":
-    st.header("🔊 AccessAI Assistant")
+elif menu == "VoiceAI Assistant":
+    st.header("🔊 VoiceAI Assistant")
     st.write("Text type cheyandi, voice lo vintundi.")
     text = st.text_area("Enter text to speak")
     size = st.slider("Text Size", 16, 40, 24)
