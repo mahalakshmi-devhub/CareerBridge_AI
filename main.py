@@ -2,7 +2,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from PyPDF2 import PdfReader
 
-st.title("💼 CareerBridge AI")
+st.title("🚀 CareerBridge AI")
 st.write("AI-Powered Career Assistance Platform")
 
 menu = st.radio("Choose Feature", ["Resume Analyzer", "AI Interview Simulator", "AccessAI Assistant"], horizontal=True)
