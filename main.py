@@ -29,7 +29,7 @@ if menu == "Resume Analyzer":
             st.info("Resume weak ga undi. Skills, projects, education clear ga rayandi.")
 
 elif menu == "AI Interview Simulator":
-    st.header("🎤 AI Interview Simulator")
+    st.header("🎯 AI Interview Simulator")
     questions = [
         ("Tell me about yourself", ["name", "from", "interested", "learner", "career", "skills"], "Peru, place, interest, skills cheppali."),
         ("What are your strengths?", ["hardworking", "punctual", "team", "positive", "adapt", "honest"], "Hardworking, team work, positive attitude cheppali."),
