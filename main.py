@@ -79,7 +79,7 @@ elif menu == "AI Interview Simulator":
             st.success(st.session_state.feedback)
 
 elif menu == "AccessAI Assistant":
-    st.header("♿ AccessAI Assistant")
+    st.header("🔊 AccessAI Assistant")
     st.write("Text type cheyandi, voice lo vintundi.")
     text = st.text_area("Enter text to speak")
     size = st.slider("Text Size", 16, 40, 24)
