@@ -1,66 +1,64 @@
-
 import streamlit as st
+import streamlit.components.v1 as components
+from PyPDF2 import PdfReader
 
-# Page Configuration
-st.set_page_config(
-    page_title="CareerBridge AI",
-    page_icon="🚀",
-    layout="wide"
-)
-
-# Main Heading
 st.title("🚀 CareerBridge AI")
+st.write("AI-Powered Career Assistance Platform")
 
-st.write(
-    "Your Smart AI-Powered Career Assistant"
-)
+menu = st.radio("Choose Feature", ["Resume Analyzer", "AI Interview Simulator", "AccessAI Assistant"], horizontal=True)
 
-st.divider()
-
-# Three Main Modules
-st.header("Our AI Features")
-
-tab1, tab2, tab3 = st.tabs([
-    "Resume Analyzer",
-    "AI Interview Simulator",
-    "AccessAI Assistant"
-])
-
-with tab1:
-    st.subheader("📄 Resume Analyzer")
-    st.write("Upload your resume and analyze your skills.")
-    resume = st.file_uploader(
-        "Upload your Resume",
-        type=["pdf", "docx", "txt"]
-    )
-
-    if resume:
+if menu == "Resume Analyzer":
+    st.header("📄 Resume Analyzer")
+    file = st.file_uploader("Upload Resume", type=["pdf"])
+    if file:
+        text = ""
+        for page in PdfReader(file).pages:
+            text += page.extract_text() or ""
+        text_low = text.lower()
+        skills_list = ["python","java","c","html","css","javascript","sql","machine learning","ai","data analysis","communication","git","github"]
+        found = [s for s in skills_list if s in text_low]
+        missing = [s for s in skills_list if s not in text_low]
+        score = int(len(found) / len(skills_list) * 100)
         st.success("Resume uploaded successfully!")
+        st.metric("Resume Score", f"{score}%")
+        st.write("**Skills Found:**", ", ".join(found) if found else "None")
+        st.write("**Missing Skills:**", ", ".join(missing[:5]))
+        st.write("**Suggestion:** Add projects, internship details and missing skills to improve your resume.")
 
-with tab2:
-    st.subheader("🎤 AI Interview Simulator")
-    st.write("Practice interview questions and improve your skills.")
+elif menu == "AI Interview Simulator":
+    st.header("🎤 AI Interview Simulator")
+    questions = ["Tell me about yourself.", "What are your strengths?", "Why should we hire you?", "What skills do you have?"]
+    if "q" not in st.session_state:
+        st.session_state.q = 0
+    q = st.session_state.q
+    if q < len(questions):
+        st.write(f"**Question {q+1}:** {questions[q]}")
+        ans = st.text_area("Type your answer")
+        if st.button("Submit Answer"):
+            if len(ans.split()) < 10:
+                st.warning("Answer chala short undi. Konchem detail ga cheppandi.")
+            else:
+                st.success("Good answer! Clear ga explain chesaru.")
+            st.session_state.q += 1
+            st.rerun()
+    else:
+        st.success("Interview completed! 🎉")
+        if st.button("Restart Interview"):
+            st.session_state.q = 0
+            st.rerun()
 
-    answer = st.text_area("Enter your interview answer")
+else:
+    st.header("♿ AccessAI Assistant")
+    text = st.text_area("Enter text to read aloud")
+    if st.button("Read Text") and text:
+        safe = text.replace('"', '').replace("\n", " ")
+        components.html(f"""
+        <script>
+        var msg = new SpeechSynthesisUtterance("{safe}");
+        window.speechSynthesis.speak(msg);
+        </script>
+        """, height=0)
+        st.info("Text is being read aloud...")
 
-    if st.button("Submit Answer"):
-        if answer:
-            st.success("Your answer has been submitted!")
-        else:
-            st.warning("Please enter your answer.")
-
-with tab3:
-    st.subheader("♿ AccessAI Assistant")
-    st.write("An accessibility assistant for users.")
-
-    text = st.text_area("Enter text here")
-
-    if st.button("Read Text"):
-        if text:
-            st.info("Text is ready for accessibility support.")
-        else:
-            st.warning("Please enter some text.")
-
-st.divider()
-
-st.write("© 2026 CareerBridge AI")
+st.markdown("---")
+st.caption("CareerBridge AI | Built for Hackathon")
