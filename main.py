@@ -80,7 +80,7 @@ elif menu == "AI Interview Simulator":
 
 elif menu == "VoiceAI Assistant":
     st.header("🔊 VoiceAI Assistant")
-    st.write("Text type cheyandi, voice lo vintundi.")
+    st.write("Type your text and listen to it in voice.")
     text = st.text_area("Enter text to speak")
     size = st.slider("Text Size", 16, 40, 24)
     if text:
