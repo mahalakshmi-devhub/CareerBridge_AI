@@ -14,10 +14,9 @@ if menu == "Resume Analyzer":
         text = ""
         for page in PdfReader(file).pages:
             text += page.extract_text() or ""
-        text_low = text.lower()
         skills_list = ["python", "java", "c", "html", "css", "javascript", "sql", "machine learning", "ai", "data analysis", "communication", "excel", "react"]
-        found = [s for s in skills_list if s in text_low]
-        missing = [s for s in skills_list if s not in text_low]
+        found = [s for s in skills_list if s in text.lower()]
+        missing = [s for s in skills_list if s not in text.lower()]
         score = int(len(found) / len(skills_list) * 100)
         st.success(f"Resume Score: {score}/100")
         st.write("**Found Skills:**", ", ".join(found) if found else "None")
@@ -38,6 +37,7 @@ elif menu == "AI Interview Simulator":
         ("What skills do you have?", ["communication", "computer", "python", "problem", "typing", "excel"], "Technical and communication skills cheppali."),
         ("Where do you see yourself in 5 years?", ["years", "position", "grow", "learn", "successful", "company"], "5 years lo mee goal clear ga cheppali."),
     ]
+    funny_words = ["samosa", "wifi", "battery", "joke", "funny", "lol", "haha", "phone", "fighting", "sleep", "food", "biryani", "movie", "cricket", "exam bell"]
     if "q_index" not in st.session_state:
         st.session_state.q_index = 0
     if "feedback" not in st.session_state:
@@ -58,8 +58,13 @@ elif menu == "AI Interview Simulator":
                 st.warning("Mundhu answer type cheyandi.")
             else:
                 matched = [k for k in keywords if k in answer.lower()]
+                funny_found = [w for w in funny_words if w in answer.lower()]
                 score = min(10, len(matched) * 2 + (2 if len(answer.split()) >= 15 else 0))
-                if score >= 8:
+                if funny_found:
+                    score = min(score, 4)
+                    msg = "Answer funny ga undi 😂 Interview lo professional ga cheppali."
+                    tip = "Funny words vadakunda, serious ga answer cheppandi."
+                elif score >= 8:
                     msg = "Excellent answer! Correct points anni cover chesaru."
                 elif score >= 5:
                     msg = "Good answer, kani inka konni important points add cheyali."
@@ -67,7 +72,7 @@ elif menu == "AI Interview Simulator":
                     msg = "Average answer. Inka clear ga, peddaga cheppali."
                 else:
                     msg = "Weak answer. Question ki sambandhinchina points levu."
-                st.session_state.feedback = f"**Score: {score}/10**\n\n{msg}\n\n**Correct ga cheppina points:** {', '.join(matched) if matched else 'None'}\n\n**Tip:** {tip}"
+                st.session_state.feedback = f"**Score: {score}/10**\n\n{msg}\n\n**Correct ga cheppina points:** {', '.join(matched) if matched else 'None'}\n\n**Funny words:** {', '.join(funny_found) if funny_found else 'None'}\n\n**Tip:** {tip}"
                 st.session_state.q_index += 1
                 st.rerun()
         if st.session_state.feedback:
