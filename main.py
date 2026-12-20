@@ -88,3 +88,32 @@ elif menu == "VoiceAI Assistant":
         if st.button("🔊 Speak"):
             safe = text.replace('"', "").replace("\n", " ")
             components.html(f'<script>speechSynthesis.speak(new SpeechSynthesisUtterance("{safe}"));</script>', height=0)
+st.divider()
+st.header("📄 Job Match Score")
+st.write("Paste your resume text and job description to check your match.")
+
+resume_text = st.text_area("Paste Resume Text", height=150)
+job_text = st.text_area("Paste Job Description", height=150)
+
+skills = ["python", "java", "sql", "html", "css", "javascript", "react", "machine learning", "data analysis", "excel", "communication", "aws", "docker", "git", "streamlit"]
+
+if st.button("Check Match Score"):
+    resume_lower = resume_text.lower()
+    job_lower = job_text.lower()
+    required = [s for s in skills if s in job_lower]
+    matched = [s for s in required if s in resume_lower]
+    missing = [s for s in required if s not in resume_lower]
+
+    if required:
+        score = int(len(matched) / len(required) * 100)
+        st.metric("Job Match Score", f"{score}%")
+        st.progress(score / 100)
+        st.success("Matched Skills: " + (", ".join(matched) if matched else "None"))
+        st.warning("Missing Skills: " + (", ".join(missing) if missing else "None"))
+
+        if missing:
+            st.subheader("🗺️ Your Skill Roadmap")
+            for i, skill in enumerate(missing, 1):
+                st.write(f"Week {i}: Learn {skill.title()}")
+    else:
+        st.info("Job description lo skills kanipinchaledu. Inkonchem pedda description paste chey.")
