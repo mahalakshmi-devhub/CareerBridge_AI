@@ -88,7 +88,8 @@ elif menu == "VoiceAI Assistant":
         if st.button("🔊 Speak"):
             safe = text.replace('"', "").replace("\n", " ")
             components.html(f'<script>speechSynthesis.speak(new SpeechSynthesisUtterance("{safe}"));</script>', height=0)
-st.divider()
+if menu != "Resume Analyzer":
+    st.stop()
 st.header("📄 Job Match Score")
 st.write("Paste your resume text and job description to check your match.")
 
